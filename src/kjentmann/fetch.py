@@ -176,6 +176,9 @@ def read_mosaic(cfg: Config, hrefs: list[str], pixel_m: float) -> tuple[np.ndarr
                     width=width,
                     height=height,
                     resampling=Resampling.nearest,
+                    # 0 is no-data in Sentinel-2 images. Say so for the source too, or
+                    # newer GDAL turns source zeros into 1 and the gaps are never filled.
+                    src_nodata=0 if src.nodata is None else src.nodata,
                     nodata=0,
                 ) as vrt,
             ):

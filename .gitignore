@@ -7,3 +7,5 @@ __pycache__/
 # Downloaded and generated data stays out of git
 data/*
 !data/.gitkeep
+.agents/
+.claude/
